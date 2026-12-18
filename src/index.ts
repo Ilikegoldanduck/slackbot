@@ -16,6 +16,12 @@ const app = new App({
         }
     });
 
+    app.message('quack', async ({ message, say}) => {
+        if (message.channel == process.env.CHANNEL_ID) {
+            await say('quack quack')
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
