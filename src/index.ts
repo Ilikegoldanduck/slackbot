@@ -22,6 +22,14 @@ const app = new App({
         }
     });
 
+    app.command('/duck', async ({ command, ack, respond, say }) => {
+        await say('Oh..')
+
+        await ack();
+
+        await respond(`${command.text}`);
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
