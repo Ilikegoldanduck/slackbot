@@ -12,18 +12,24 @@ const app = new App({
 (async() => {
     app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel == process.env.CHANNEL_ID) {
-            await say(`<@${event.user}>`)
+            await say(`Hihi! Welcome to the Duck Quarters, <@${event.user}>!`)
         }
     });
 
-    app.message('quack', async ({ message, say}) => {
+    app.message(/^quack$/i, async ({ message, say}) => {
         if (message.channel == process.env.CHANNEL_ID) {
-            await say('quack quack')
+            await say('quack quack!')
+        }
+    });
+
+    app.message(/^(hi|hello|hey)\b/i, async ({ message , say}) => {
+        if (message.channel == process.env.CHANNEL_ID) {
+            await say('Hi! I\'m Evil Duck.')
         }
     });
 
     app.command('/duck', async ({ command, ack, respond, say }) => {
-        await say('Oh..')
+        await say('Quack quack!!')
 
         await ack();
 
