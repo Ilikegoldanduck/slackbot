@@ -24,7 +24,7 @@ const app = new App({
 
     app.message(/^(hi|hello|hey)\b/i, async ({ message , say}) => {
         if (message.channel == process.env.CHANNEL_ID) {
-            await say('Hi! I\'m Evil Duck.')
+            await say('Hi! I\'m Evil Duck. >:)')
         }
     });
 
